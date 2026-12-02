@@ -8,7 +8,7 @@ Requires **macOS 14 or later on Apple Silicon**. Move **CD SYNC.app** into Appli
 
 ## Editor setup
 
-CD SYNC 0.2.4 includes the studio connection and verifies the studio certificate inside the app. No separate certificate installer or macOS certificate-trust change is needed.
+CD SYNC 0.2.5 includes the studio connection and verifies the studio certificate inside the app. No separate certificate installer or macOS certificate-trust change is needed.
 
 1. Download and open CD SYNC.
 2. Connect WiFiman Desktop to the studio.
@@ -24,6 +24,10 @@ The studio account host and media storage must be online and reachable through W
 Open **CD SYNC → Check for updates…**, then choose **Install and restart** when a newer release is available. Updates use a signed publisher feed and a verified application download. Keep the app in a location your macOS account can update.
 
 If you use a version without in-app updates, install the latest version manually once. Local media and account-service data are separate from the application bundle.
+
+## Assignment backups
+
+Assignment changes save automatically to the studio and the selected SMB backup. Changes made while disconnected are kept on the owner’s Mac and retried after reconnection. The Assignments page shows when both saves are complete.
 
 ## Editing workflow
 
