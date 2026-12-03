@@ -8,7 +8,7 @@ Requires **macOS 14 or later on Apple Silicon**. Move **CD SYNC.app** into Appli
 
 ## Editor setup
 
-CD SYNC 0.2.7 includes the studio connection and verifies the studio certificate inside the app. No separate certificate installer or macOS certificate-trust change is needed.
+CD SYNC 0.2.8 includes the studio connection and verifies the studio certificate inside the app. No separate certificate installer or macOS certificate-trust change is needed. Version 0.2.8 fixes the secure-connection error on Macs without previous studio certificate trust; replace earlier versions before signing in for the first time.
 
 1. Download and open CD SYNC.
 2. Connect WiFiman Desktop to the studio.
