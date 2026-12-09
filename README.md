@@ -1,38 +1,48 @@
 # CD SYNC downloads
 
-CD SYNC is a macOS utility for automatic SMB mounting, centrally assigned editor folders, and two-way media syncing in a local **CD FILES** workspace.
+CD SYNC **0.3.0** is a native Mac file explorer for SMB shares with selective file and folder syncing into **CD FILES**.
 
 [Download the latest release](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/latest)
 
-Requires **macOS 14 or later on Apple Silicon**. Move **CD SYNC.app** into Applications before configuring login launch.
+Requires **macOS 14 or later on Apple Silicon**.
 
-## Editor setup
+## Get started
 
-CD SYNC 0.2.8 includes the studio connection and verifies the studio certificate inside the app. No separate certificate installer or macOS certificate-trust change is needed. Version 0.2.8 fixes the secure-connection error on Macs without previous studio certificate trust; replace earlier versions before signing in for the first time.
+1. Unzip the download and move **CD SYNC.app** to Applications.
+2. Open CD SYNC. The file browser opens directly; no CD SYNC account is required.
+3. Existing saved shares carry over. Add or edit an SMB share and enter its SMB credentials when needed.
+4. Choose your local **CD FILES** location in Settings.
+5. Browse a share, then choose **Sync file** or **Sync folder**. Use Command-click or Shift-click and **Sync selected** for multiple items.
 
-1. Download and open CD SYNC.
-2. Connect WiFiman Desktop to the studio.
-3. Sign in with the username and password supplied by **hank**.
-4. Enter your own SMB credentials for the assigned shares, choose a local CD FILES location, and start syncing.
+New selections preserve the share name and full relative path:
 
-The studio address is already configured. Advanced connection settings remain available for the administrator. No email address is required. Short passwords are accepted without uppercase, number, or symbol requirements. Only the owner creates editor accounts and manages assignments. No account password or private certificate key is included in the app.
+```text
+SMB:    IN STEP / Show / Media / clip.mov
+Local:  CD FILES / IN STEP / Show / Media / clip.mov
+```
 
-The studio account host and media storage must be online and reachable through WiFiman. The account service is managed separately from the editor app.
+Selecting one file does not download its neighbors. **Add selected** saves choices without starting a transfer; **Sync selected** transfers only those items. **Sync all** runs every enabled saved choice. The Syncing tab lets you pause or stop individual choices without deleting either copy.
 
-## In-app updates
+## Background workflow
 
-Open **CD SYNC → Check for updates…**, then choose **Install and restart** when a newer release is available. Updates use a signed publisher feed and a verified application download. Keep the app in a location your macOS account can update.
+Shares can mount when CD SYNC opens and reconnect after wake or network changes. Enable **Open CD SYNC at login** in Settings for startup after signing into macOS. Closing the window keeps CD SYNC in the menu bar.
 
-If you use a version without in-app updates, install the latest version manually once. Local media and account-service data are separate from the application bundle.
+Remote SMB access still requires the studio network or a connected VPN such as WiFiman. Each share’s SMB credentials and permissions control access. App accounts and the studio account service are no longer required by the browser.
 
-## Assignment backups
+## Sync behavior
 
-Assignment changes save automatically to the studio and the selected SMB backup. Changes made while disconnected are kept on the owner’s Mac and retried after reconnection. The Assignments page shows when both saves are complete.
+Selections save on this Mac immediately and restore after restart. The first full download completes before two-way syncing starts. Matching files are checked instead of copied again; later local changes upload and remote changes download. Conflicts are preserved for review, replaced versions are archived, and deletions are not propagated.
 
-## Editing workflow
+Project files can sync alongside media. Active project locks and sync-tool bookkeeping remain excluded. Keep live shared Premiere Productions and their locks on SMB for simultaneous editing.
 
-Keep the Premiere Production and its project locks live on SMB. CD SYNC syncs assigned media locally. The initial download completes before two-way syncing starts; conflicting edits are preserved for review. Deletions are not propagated.
+## Updating from 0.2.x
 
-This development build has an ad hoc signature and is not Apple-notarized. For a trusted download, macOS may require Finder’s Open action or approval in Privacy & Security. Live NAS and Premiere performance should be validated on the studio’s machines and storage.
+Saved shares, SMB Keychain credentials, the CD FILES location, and the selected editor’s previous folder choices carry over. Existing local paths stay in place. New choices use the share-name layout.
 
-Application and account-service source are kept in the private [CD-SYNC repository](https://github.com/hank-creativedynamic/CD-SYNC). This public repository contains downloads, release notes, and signed update metadata. It contains no account database, password, session token, or private signing key.
+Automatic transfers pause on the first migrated launch so you can review Syncing. The original settings and legacy account-service data are retained separately.
+
+For later updates, open **CD SYNC → Check for updates… → Install and restart**. Updates verify a signed publisher feed and archive checksum. Settings and local files remain outside the application bundle.
+
+This development build uses an ad hoc signature and is not Apple-notarized. macOS may require Finder’s Open action or approval in Privacy & Security for a trusted download.
+
+Source is maintained in the private [CD-SYNC repository](https://github.com/hank-creativedynamic/CD-SYNC). This public repository contains downloads, release notes, and signed update metadata.
