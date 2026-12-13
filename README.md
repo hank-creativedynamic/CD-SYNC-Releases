@@ -1,48 +1,51 @@
 # CD SYNC downloads
 
-CD SYNC **0.3.0** is a native Mac file explorer for SMB shares with selective file and folder syncing into **CD FILES**.
+CD SYNC **0.4.0** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required.
 
-[Download the latest release](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/latest)
+[Latest downloads](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/latest)
 
-Requires **macOS 14 or later on Apple Silicon**.
+| Computer | Download |
+| --- | --- |
+| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-mac.zip) |
+| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-mac-portable-x64.zip) |
+| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-windows-x64.zip) |
+| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-linux-x64.tar.gz) |
 
-## Get started
+Extract the entire archive before opening the application. Keep the extracted contents together. Python is bundled in the portable apps. Windows, Linux and the portable Intel Mac version are previews: each package has automated filesystem checks and a packaged GUI startup check on its operating system; live studio SMB and WiFiman field testing on Windows/Linux is still needed.
 
-1. Unzip the download and move **CD SYNC.app** to Applications.
-2. Open CD SYNC. The file browser opens directly; no CD SYNC account is required.
-3. Existing saved shares carry over. Add or edit an SMB share and enter its SMB credentials when needed.
-4. Choose your local **CD FILES** location in Settings.
-5. Browse a share, then choose **Sync file** or **Sync folder**. Use Command-click or Shift-click and **Sync selected** for multiple items.
+## Browse, mount and sync
 
-New selections preserve the share name and full relative path:
+1. On Mac, move the app to Applications. On Windows/Linux, move the extracted folder to a permanent location.
+2. Open **Network computers** to find computers advertising SMB or workstation services. Use **Add by address** for a computer hidden by discovery, a firewall or another subnet.
+3. Add the desired shared folder and supply its SMB credentials. Enable mounting when CD SYNC starts. In Settings, enable login launch to connect shares after signing into the computer.
+4. Choose the local **CD FILES** location, browse a share, and choose **Sync file**, **Sync folder** or **Sync selected**. Use Command-click on Mac, Control-click on Windows/Linux, or Shift-click for several items.
+5. Review saved choices in **Syncing**. Automatic syncing is optional.
+
+New choices mirror the share name and full path:
 
 ```text
 SMB:    IN STEP / Show / Media / clip.mov
 Local:  CD FILES / IN STEP / Show / Media / clip.mov
 ```
 
-Selecting one file does not download its neighbors. **Add selected** saves choices without starting a transfer; **Sync selected** transfers only those items. **Sync all** runs every enabled saved choice. The Syncing tab lets you pause or stop individual choices without deleting either copy.
+One file does not select its siblings. Choices save immediately and return after restarting. Existing Mac choices retain their original local paths.
 
-## Background workflow
+**Priority sync** safely interrupts the current scan or copy, runs the latest chosen file or folder first, then resumes displaced work. A priority file inside a selected folder gets an exact-file job. An incomplete file may restart; priority uses the available network and storage speed. **Pause sync** clears queued work.
 
-Shares can mount when CD SYNC opens and reconnect after wake or network changes. Enable **Open CD SYNC at login** in Settings for startup after signing into macOS. Closing the window keeps CD SYNC in the menu bar.
+Remote studio access still needs the studio network or a connected VPN such as WiFiman. Discovery lists advertised, reachable computers rather than every device across every network. SMB permissions control access.
 
-Remote SMB access still requires the studio network or a connected VPN such as WiFiman. Each share’s SMB credentials and permissions control access. App accounts and the studio account service are no longer required by the browser.
+## File protection
 
-## Sync behavior
+The first download finishes before two-way syncing begins. Matching files are checked rather than copied again. Later changes can travel both ways. Conflicts are preserved for review, previous destination versions are archived in `.cdsync-history`, and deletions are not propagated.
 
-Selections save on this Mac immediately and restore after restart. The first full download completes before two-way syncing starts. Matching files are checked instead of copied again; later local changes upload and remote changes download. Conflicts are preserved for review, replaced versions are archived, and deletions are not propagated.
+Project files can sync alongside media. Active project locks and sync bookkeeping stay excluded. Keep a live Premiere Production and its locks on SMB for simultaneous editing; local file syncing does not provide shared project locking.
 
-Project files can sync alongside media. Active project locks and sync-tool bookkeeping remain excluded. Keep live shared Premiere Productions and their locks on SMB for simultaneous editing.
+## Platform notes and updates
 
-## Updating from 0.2.x
+Linux needs a graphical desktop, Qt/XCB runtime libraries, GVFS SMB support (often `gvfs-backends` and `gvfs-fuse`) and an unlocked Secret Service desktop keyring. Alternatively, `cifs-utils` and polkit support an explicitly approved mount. Background reconnect does not open administrator prompts. A share already mounted in the desktop file manager can also be used. See the included README for details.
 
-Saved shares, SMB Keychain credentials, the CD FILES location, and the selected editor’s previous folder choices carry over. Existing local paths stay in place. New choices use the share-name layout.
+The native Mac app retains its signed **Check for updates → Install and restart** workflow. Portable packages use **Help → Check for updates** to open the download page; quit the app before replacing its installation. The Intel Mac portable app has separate settings and sync history, and starts automatic syncing paused when importing native selections. Run one app against a workspace at a time.
 
-Automatic transfers pause on the first migrated launch so you can review Syncing. The original settings and legacy account-service data are retained separately.
+The Mac development builds use ad hoc signatures and are not Apple-notarized. Settings, credentials and local files are stored outside the app bundle. Credentials, runtime account databases and private keys are excluded from downloads.
 
-For later updates, open **CD SYNC → Check for updates… → Install and restart**. Updates verify a signed publisher feed and archive checksum. Settings and local files remain outside the application bundle.
-
-This development build uses an ad hoc signature and is not Apple-notarized. macOS may require Finder’s Open action or approval in Privacy & Security for a trusted download.
-
-Source is maintained in the private [CD-SYNC repository](https://github.com/hank-creativedynamic/CD-SYNC). This public repository contains downloads, release notes, and signed update metadata.
+Source is maintained in the private [CD-SYNC repository](https://github.com/hank-creativedynamic/CD-SYNC). This public repository contains downloads, release notes and signed native Mac update metadata.
