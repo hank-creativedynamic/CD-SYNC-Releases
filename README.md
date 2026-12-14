@@ -1,15 +1,15 @@
 # CD SYNC downloads
 
-CD SYNC **0.4.0** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required.
+CD SYNC **0.4.1** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required.
 
 [Latest downloads](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/latest)
 
 | Computer | Download |
 | --- | --- |
-| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-mac.zip) |
-| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-mac-portable-x64.zip) |
-| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-windows-x64.zip) |
-| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.0/CD-SYNC-0.4.0-linux-x64.tar.gz) |
+| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.1/CD-SYNC-0.4.1-mac.zip) |
+| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.1/CD-SYNC-0.4.1-mac-portable-x64.zip) |
+| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.1/CD-SYNC-0.4.1-windows-x64.zip) |
+| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.1/CD-SYNC-0.4.1-linux-x64.tar.gz) |
 
 Extract the entire archive before opening the application. Keep the extracted contents together. Python is bundled in the portable apps. Windows, Linux and the portable Intel Mac version are previews: each package has automated filesystem checks and a packaged GUI startup check on its operating system; live studio SMB and WiFiman field testing on Windows/Linux is still needed.
 
