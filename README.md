@@ -1,15 +1,15 @@
 # CD SYNC downloads
 
-CD SYNC **0.4.2** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required. The interface uses the CD collection logo’s midnight-blue, cyan, green, violet and pink palette.
+CD SYNC **0.5.0** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required. The interface uses the CD collection logo’s midnight-blue, cyan, green, violet and pink palette.
 
 [Latest downloads](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/latest)
 
 | Computer | Download |
 | --- | --- |
-| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.2/CD-SYNC-0.4.2-mac.zip) |
-| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.2/CD-SYNC-0.4.2-mac-portable-x64.zip) |
-| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.2/CD-SYNC-0.4.2-windows-x64.zip) |
-| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.4.2/CD-SYNC-0.4.2-linux-x64.tar.gz) |
+| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.0/CD-SYNC-0.5.0-mac.zip) |
+| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.0/CD-SYNC-0.5.0-mac-portable-x64.zip) |
+| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.0/CD-SYNC-0.5.0-windows-x64.zip) |
+| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.0/CD-SYNC-0.5.0-linux-x64.tar.gz) |
 
 Extract the entire archive before opening the application. Keep the extracted contents together. Python is bundled in the portable apps. Windows, Linux and the portable Intel Mac version are previews: each package has automated filesystem checks and a packaged GUI startup check on its operating system; live studio SMB and WiFiman field testing on Windows/Linux is still needed.
 
@@ -33,6 +33,12 @@ One file does not select its siblings. Choices save immediately and return after
 **Priority sync** safely interrupts the current scan or copy, runs the latest chosen file or folder first, then resumes displaced work. A priority file inside a selected folder gets an exact-file job. An incomplete file may restart; priority uses the available network and storage speed. **Pause sync** clears queued work.
 
 Remote studio access still needs the studio network or a connected VPN such as WiFiman. Discovery lists advertised, reachable computers rather than every device across every network. SMB permissions control access.
+
+## Indexed filename search
+
+Press **Command-F** on Mac or **Ctrl-F** on Windows/Linux and type part of a filename. Search nested folders in **This Share**, **This Folder**, or **All Shares**. Use `trailer *.mov`, a `"quoted phrase"`, or `ext:mov;mp4`; file-type filters and full-path matching help narrow results. Every result shows its complete share and path, with actions to open its location, sync the exact file or folder, or request priority sync.
+
+The first background crawl must discover the names before they can all be found. After that, searches use a persistent local filename index instead of scanning SMB for every keystroke. Cached names remain searchable offline; reconnect the share before opening or syncing a result. Index refresh/pause controls are beside search, and priority sync pauses indexing automatically. Newly changed names may need a refresh to appear.
 
 ## File protection
 
