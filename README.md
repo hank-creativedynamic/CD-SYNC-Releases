@@ -1,15 +1,15 @@
 # CD SYNC downloads
 
-CD SYNC **0.5.1** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required. The interface uses the CD collection logo’s midnight-blue, cyan, green, violet and pink palette.
+CD SYNC **0.5.2** browses SMB shares and syncs the files or folders you choose into **CD FILES**. No CD SYNC account is required. The interface uses the CD collection logo’s midnight-blue, cyan, green, violet and pink palette.
 
 [Latest downloads](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/latest)
 
 | Computer | Download |
 | --- | --- |
-| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.1/CD-SYNC-0.5.1-mac.zip) |
-| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.1/CD-SYNC-0.5.1-mac-portable-x64.zip) |
-| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.1/CD-SYNC-0.5.1-windows-x64.zip) |
-| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.1/CD-SYNC-0.5.1-linux-x64.tar.gz) |
+| Apple Silicon Mac, macOS 14+ | [Native Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.2/CD-SYNC-0.5.2-mac.zip) |
+| Intel Mac, macOS 14+ | [Portable Intel Mac app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.2/CD-SYNC-0.5.2-mac-portable-x64.zip) |
+| Windows 10/11, x64 | [Windows app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.2/CD-SYNC-0.5.2-windows-x64.zip) |
+| Linux desktop, x64, glibc 2.34+ | [Linux app](https://github.com/hank-creativedynamic/CD-SYNC-Releases/releases/download/v0.5.2/CD-SYNC-0.5.2-linux-x64.tar.gz) |
 
 Extract the entire archive before opening the application. Keep the extracted contents together. Python is bundled in the portable apps. Windows, Linux and the portable Intel Mac version are previews: each package has automated filesystem checks and a packaged GUI startup check on its operating system; live studio SMB and WiFiman field testing on Windows/Linux is still needed.
 
@@ -31,6 +31,8 @@ Local:  CD FILES / IN STEP / Show / Media / clip.mov
 One file does not select its siblings. Choices save immediately and return after restarting. Older Mac choices retain their original paths until you choose **Use existing share folders** in **Syncing**. This validates eligible existing share folders, backs up settings and history, and switches those choices to their share-prefixed paths. It does not move or delete media or old root folders.
 
 **Priority sync** safely interrupts the current scan or copy, runs the latest chosen file or folder first, then resumes displaced work. A priority file inside a selected folder gets an exact-file job. An incomplete file may restart; priority uses the available network and storage speed. Priority works for both uploads and downloads in **Two-way sync**, subject to the same conflict checks. **Pause sync** clears queued work.
+
+**Priority upload…** beside **CD FILES** accepts a local file or folder inside your configured CD FILES workspace, including items not yet on SMB. Review the source, share and full matching destination path, then choose **Upload first**. Native Mac also offers **Sync → Priority upload local item…** and **Command-Shift-U**. The action creates missing SMB files, verifies and skips matching copies, and preserves different existing SMB copies as conflicts. It never downloads or deletes files or adds a permanent selection. It can explicitly send new local media beneath an adopted project while keeping that project’s ordinary protection in place. Other queued work resumes after the upload. Items outside CD FILES, whole share roots, links and excluded bookkeeping are rejected.
 
 Remote studio access still needs the studio network or a connected VPN such as WiFiman. Discovery lists advertised, reachable computers rather than every device across every network. SMB permissions control access.
 
